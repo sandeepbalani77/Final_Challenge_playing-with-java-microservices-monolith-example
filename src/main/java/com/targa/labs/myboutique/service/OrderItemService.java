@@ -3,17 +3,18 @@ package com.targa.labs.myboutique.service;
 import com.targa.labs.myboutique.domain.Order;
 import com.targa.labs.myboutique.domain.OrderItem;
 import com.targa.labs.myboutique.domain.Product;
+import com.targa.labs.myboutique.exception.ResourceNotFoundException;
+import com.targa.labs.myboutique.mapper.OrderItemMapper;
 import com.targa.labs.myboutique.repository.OrderItemRepository;
 import com.targa.labs.myboutique.repository.OrderRepository;
 import com.targa.labs.myboutique.repository.ProductRepository;
 import com.targa.labs.myboutique.web.dto.OrderItemDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -24,56 +25,45 @@ public class OrderItemService {
     private final OrderItemRepository orderItemRepository;
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
+    private final OrderItemMapper orderItemMapper;
 
     public OrderItemService(OrderItemRepository orderItemRepository,
                             OrderRepository orderRepository,
-                            ProductRepository productRepository) {
+                            ProductRepository productRepository,
+                            OrderItemMapper orderItemMapper) {
         this.orderItemRepository = orderItemRepository;
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
+        this.orderItemMapper = orderItemMapper;
     }
 
-    public static OrderItemDto mapToDto(OrderItem orderItem) {
-        if (orderItem != null) {
-            return new OrderItemDto(
-                    orderItem.getId(),
-                    orderItem.getQuantity(),
-                    orderItem.getProduct().getId(),
-                    orderItem.getOrder().getId()
-            );
-        }
-        return null;
-    }
-
-    public List<OrderItemDto> findAll() {
+    public Page<OrderItemDto> findAll(Pageable pageable) {
         log.debug("Request to get all OrderItems");
-        return this.orderItemRepository.findAll()
-                .stream()
-                .map(OrderItemService::mapToDto)
-                .collect(Collectors.toList());
+        return this.orderItemRepository.findAll(pageable)
+                .map(orderItemMapper::toDto);
     }
 
     @Transactional(readOnly = true)
     public OrderItemDto findById(Long id) {
         log.debug("Request to get OrderItem : {}", id);
-        return this.orderItemRepository.findById(id).map(OrderItemService::mapToDto).orElse(null);
+        return this.orderItemRepository.findById(id).map(orderItemMapper::toDto).orElse(null);
     }
 
     public OrderItemDto create(OrderItemDto orderItemDto) {
         log.debug("Request to create OrderItem : {}", orderItemDto);
         Order order =
                 this.orderRepository
-                        .findById(orderItemDto.getOrderId())
-                        .orElseThrow(() -> new IllegalStateException("The Order does not exist!"));
+                        .findById(orderItemDto.orderId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Order", orderItemDto.orderId()));
 
         Product product =
                 this.productRepository
-                        .findById(orderItemDto.getProductId())
-                        .orElseThrow(() -> new IllegalStateException("The Product does not exist!"));
+                        .findById(orderItemDto.productId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Product", orderItemDto.productId()));
 
         OrderItem orderItem = this.orderItemRepository.save(
                 new OrderItem(
-                        orderItemDto.getQuantity(),
+                        orderItemDto.quantity(),
                         product,
                         order
                 ));
@@ -84,7 +74,7 @@ public class OrderItemService {
 
         this.orderRepository.save(order);
 
-        return mapToDto(orderItem);
+        return orderItemMapper.toDto(orderItem);
     }
 
     public void delete(Long id) {

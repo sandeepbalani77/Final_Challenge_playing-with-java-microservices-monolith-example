@@ -1,18 +1,13 @@
 package com.targa.labs.myboutique.web.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
-/**
- * @author Nebrass Lamouchi
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class ReviewDto {
-    private Long id;
-    private String title;
-    private String description;
-    private Long rating;
+public record ReviewDto(
+        Long id,
+        @NotBlank String title,
+        @NotBlank String description,
+        @NotNull @Min(0) Long rating
+) {
 }

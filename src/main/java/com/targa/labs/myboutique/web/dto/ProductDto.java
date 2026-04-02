@@ -1,25 +1,19 @@
 package com.targa.labs.myboutique.web.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 import java.util.Set;
 
-/**
- * @author Nebrass Lamouchi
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class ProductDto {
-    private Long id;
-    private String name;
-    private String description;
-    private BigDecimal price;
-    private String status;
-    private Integer salesCounter;
-    private Set<ReviewDto> reviews;
-    private Long categoryId;
+public record ProductDto(
+        Long id,
+        @NotBlank String name,
+        @NotBlank String description,
+        @NotNull BigDecimal price,
+        @NotNull String status,
+        Integer salesCounter,
+        Set<ReviewDto> reviews,
+        @NotNull Long categoryId
+) {
 }

@@ -2,15 +2,13 @@ package com.targa.labs.myboutique.web;
 
 import com.targa.labs.myboutique.service.ReviewService;
 import com.targa.labs.myboutique.web.dto.ReviewDto;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 import static com.targa.labs.myboutique.common.Web.API;
 
-/**
- * @author Nebrass Lamouchi
- */
 @RestController
 @RequestMapping(API + "/reviews")
 public class ReviewResource {
@@ -22,8 +20,8 @@ public class ReviewResource {
     }
 
     @GetMapping
-    public List<ReviewDto> findAll() {
-        return this.reviewService.findAll();
+    public Page<ReviewDto> findAll(Pageable pageable) {
+        return this.reviewService.findAll(pageable);
     }
 
     @GetMapping("/{id}")
@@ -32,7 +30,7 @@ public class ReviewResource {
     }
 
     @PostMapping
-    public ReviewDto create(@RequestBody ReviewDto reviewDto) {
+    public ReviewDto create(@Valid @RequestBody ReviewDto reviewDto) {
         return this.reviewService.createDto(reviewDto);
     }
 

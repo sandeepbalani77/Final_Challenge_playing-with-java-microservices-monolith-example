@@ -1,17 +1,10 @@
 package com.targa.labs.myboutique.web.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotNull;
 
-/**
- * @author Nebrass Lamouchi
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class CartDto {
-    private Long id;
-    private Long customerId;
-    private String status;
+public record CartDto(
+        Long id,
+        @NotNull Long customerId,
+        @NotNull String status
+) {
 }

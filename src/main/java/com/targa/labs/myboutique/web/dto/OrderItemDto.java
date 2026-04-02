@@ -1,18 +1,12 @@
 package com.targa.labs.myboutique.web.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
-/**
- * @author Nebrass Lamouchi
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class OrderItemDto {
-    private Long id;
-    private Long quantity;
-    private Long productId;
-    private Long orderId;
+public record OrderItemDto(
+        Long id,
+        @NotNull @Min(1) Long quantity,
+        @NotNull Long productId,
+        @NotNull Long orderId
+) {
 }

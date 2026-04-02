@@ -2,15 +2,13 @@ package com.targa.labs.myboutique.web;
 
 import com.targa.labs.myboutique.service.PaymentService;
 import com.targa.labs.myboutique.web.dto.PaymentDto;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 import static com.targa.labs.myboutique.common.Web.API;
 
-/**
- * @author Nebrass Lamouchi
- */
 @RestController
 @RequestMapping(API + "/payments")
 public class PaymentResource {
@@ -22,8 +20,8 @@ public class PaymentResource {
     }
 
     @GetMapping
-    public List<PaymentDto> findAll() {
-        return this.paymentService.findAll();
+    public Page<PaymentDto> findAll(Pageable pageable) {
+        return this.paymentService.findAll(pageable);
     }
 
     @GetMapping("/{id}")
@@ -32,8 +30,8 @@ public class PaymentResource {
     }
 
     @PostMapping
-    public PaymentDto create(@RequestBody PaymentDto orderItemDto) {
-        return this.paymentService.create(orderItemDto);
+    public PaymentDto create(@Valid @RequestBody PaymentDto paymentDto) {
+        return this.paymentService.create(paymentDto);
     }
 
     @DeleteMapping("/{id}")

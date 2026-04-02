@@ -2,15 +2,13 @@ package com.targa.labs.myboutique.web;
 
 import com.targa.labs.myboutique.service.OrderItemService;
 import com.targa.labs.myboutique.web.dto.OrderItemDto;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 import static com.targa.labs.myboutique.common.Web.API;
 
-/**
- * @author Nebrass Lamouchi
- */
 @RestController
 @RequestMapping(API + "/order-items")
 public class OrderItemResource {
@@ -22,8 +20,8 @@ public class OrderItemResource {
     }
 
     @GetMapping
-    public List<OrderItemDto> findAll() {
-        return this.itemService.findAll();
+    public Page<OrderItemDto> findAll(Pageable pageable) {
+        return this.itemService.findAll(pageable);
     }
 
     @GetMapping("/{id}")
@@ -32,7 +30,7 @@ public class OrderItemResource {
     }
 
     @PostMapping
-    public OrderItemDto create(@RequestBody OrderItemDto orderItemDto) {
+    public OrderItemDto create(@Valid @RequestBody OrderItemDto orderItemDto) {
         return this.itemService.create(orderItemDto);
     }
 

@@ -2,15 +2,15 @@ package com.targa.labs.myboutique.web;
 
 import com.targa.labs.myboutique.service.CustomerService;
 import com.targa.labs.myboutique.web.dto.CustomerDto;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 import static com.targa.labs.myboutique.common.Web.API;
 
-/**
- * @author Nebrass Lamouchi
- */
 @RestController
 @RequestMapping(API + "/customers")
 public class CustomerResource {
@@ -22,8 +22,8 @@ public class CustomerResource {
     }
 
     @GetMapping
-    public List<CustomerDto> findAll() {
-        return this.customerService.findAll();
+    public Page<CustomerDto> findAll(Pageable pageable) {
+        return this.customerService.findAll(pageable);
     }
 
     @GetMapping("/{id}")
@@ -42,7 +42,7 @@ public class CustomerResource {
     }
 
     @PostMapping
-    public CustomerDto create(CustomerDto customerDto) {
+    public CustomerDto create(@Valid @RequestBody CustomerDto customerDto) {
         return this.customerService.create(customerDto);
     }
 
