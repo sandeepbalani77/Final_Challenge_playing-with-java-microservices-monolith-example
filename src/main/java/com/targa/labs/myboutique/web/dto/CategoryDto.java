@@ -1,18 +1,11 @@
 package com.targa.labs.myboutique.web.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
 
-/**
- * @author Nebrass Lamouchi
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class CategoryDto {
-    private Long id;
-    private String name;
-    private String description;
-    private Integer products;
+public record CategoryDto(
+        Long id,
+        @NotBlank String name,
+        @NotBlank String description,
+        Integer products
+) {
 }

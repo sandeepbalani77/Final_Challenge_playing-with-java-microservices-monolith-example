@@ -2,15 +2,14 @@ package com.targa.labs.myboutique.web;
 
 import com.targa.labs.myboutique.service.OrderService;
 import com.targa.labs.myboutique.web.dto.OrderDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 import static com.targa.labs.myboutique.common.Web.API;
 
-/**
- * @author Nebrass Lamouchi
- */
 @RestController
 @RequestMapping(API + "/orders")
 public class OrderResource {
@@ -22,8 +21,8 @@ public class OrderResource {
     }
 
     @GetMapping
-    public List<OrderDto> findAll() {
-        return this.orderService.findAll();
+    public Page<OrderDto> findAll(Pageable pageable) {
+        return this.orderService.findAll(pageable);
     }
 
     @GetMapping("/customer/{id}")

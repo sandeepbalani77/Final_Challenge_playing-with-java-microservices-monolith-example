@@ -1,19 +1,13 @@
 package com.targa.labs.myboutique.web.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
-/**
- * @author Nebrass Lamouchi
- */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class CustomerDto {
-    private Long id;
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String telephone;
+public record CustomerDto(
+        Long id,
+        @NotBlank String firstName,
+        @NotBlank String lastName,
+        @Email String email,
+        String telephone
+) {
 }
